@@ -1,0 +1,947 @@
+/* ==========================================================================
+   1. IMPORTACIÓN DE FUENTES Y VARIABLES (CONFIGURACIÓN GLOBAL)
+   ========================================================================== */
+
+/* @import: Importa una hoja de estilo externa con la fuente. */
+/* ¿Por qué?: Necesitamos que todos los usuarios vean la misma tipografía "Libre Baskerville", 
+   aunque no la tengan instalada en su ordenador. */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap');
+
+/* :root selecciona el elemento raíz del documento (html). */
+/* ¿Por qué?: Aquí definimos las "Variables CSS" (--nombre) para usarlas globalmente. 
+   Si queremos cambiar el rojo de toda la web, solo editamos esta línea. */
+:root {
+    --primary-red: #E71D36;       /* Variable para el color ROJO principal de la marca. */
+    --dark-bg: #050505;           /* Variable para el fondo casi NEGRO (menos agresivo que #000). */
+    --card-bg: #111;              /* Variable para el fondo GRIS OSCURO de las tarjetas. */
+    --text-color: #eee;           /* Variable para el texto BLANCO HUESO (mejor legibilidad). */
+    
+    /* Variable compleja que guarda un efecto de sombra completo (Sombra de Neón). */
+    /* ¿Por qué?: Para aplicar el efecto "resplandor" en muchos sitios sin reescribir todo el código. */
+    --neon-glow: 0 0 10px var(--primary-red), 0 0 20px var(--primary-red);
+    
+    /* Variables para las familias de fuentes. */
+    --font-heading: 'Libre Baskerville', serif; /* Fuente elegante para TÍTULOS. */
+    --font-body: 'Courier New', monospace;      /* Fuente tipo máquina de escribir para TEXTO. */
+}
+
+/* ==========================================================================
+   2. RESET Y ESTILOS BASE (CIMIENTOS)
+   ========================================================================== */
+
+/* Selector Universal (*): Selecciona TODOS los elementos HTML de la página. */
+* {
+    /* box-sizing: border-box; */
+    /* ¿Qué hace?: Cambia el cálculo del Modelo de Caja. */
+    /* ¿Por qué?: Vital. Hace que el padding y el border se incluyan DENTRO del ancho (width) total.
+       Sin esto, una caja de 300px + 20px padding mediría 340px y rompería la maquetación. */
+    box-sizing: border-box;
+}
+
+/* Selector de etiqueta (body): Aplica estilos a todo el cuerpo de la página. */
+body {
+    background-color: var(--dark-bg); /* Pone el color de fondo negro definido en variables. */
+    color: var(--text-color);         /* Pone el color de texto blanco definido en variables. */
+    font-family: var(--font-body);    /* Asigna la fuente "Courier New" por defecto a todo. */
+    margin: 0;                        /* Elimina el margen blanco que traen los navegadores por defecto. */
+    padding: 0;                       /* Elimina el relleno interno por defecto. */
+    overflow-x: hidden;               /* Oculta la barra de desplazamiento horizontal. */
+    /* ¿Por qué overflow-x?: Evita que animaciones o elementos anchos creen un scroll lateral feo. */
+}
+
+/* ==========================================================================
+   3. MENÚ DE NAVEGACIÓN (HEADER)
+   ========================================================================== */
+
+/* Selector de etiqueta (nav): La barra de navegación. */
+nav {
+    background-color: rgba(0, 0, 0, 0.9); /* Fondo negro con 0.9 de opacidad (semitransparente). */
+    /* ¿Por qué rgba?: Para que se vea ligeramente el contenido pasar por detrás al hacer scroll. */
+    
+    padding: 20px;            /* Añade 20px de relleno interno por todos los lados. */
+    
+    /* position: fixed; */
+    /* ¿Qué hace?: Fija el elemento en la ventana del navegador. */
+    /* ¿Por qué?: Queremos que el menú te siga y esté siempre visible aunque bajes la página. */
+    position: fixed;
+    
+    width: 100%;              /* Fuerza a que ocupe todo el ancho de la pantalla. */
+    top: 0;                   /* Lo pega al borde superior (techo) de la ventana. */
+    
+    border-bottom: 2px solid var(--primary-red); /* Añade una línea roja de 2px abajo. */
+    
+    /* z-index: 1000; */
+    /* ¿Qué hace?: Controla el orden de apilamiento (capas). */
+    /* ¿Por qué 1000?: Para asegurar que el menú esté ENCIMA de cualquier foto o video (que suelen tener z-index bajo). */
+    z-index: 1000;
+    
+    /* display: flex; */
+    /* ¿Qué hace?: Activa el modelo Flexbox. */
+    /* ¿Por qué?: Es la forma moderna de alinear elementos en una fila sin usar 'float'. */
+    display: flex;            
+    
+    justify-content: center;  /* Centra los elementos hijos (enlaces) horizontalmente en la barra. */
+    flex-wrap: wrap;          /* Permite que los elementos bajen a la siguiente línea si no caben (Móvil). */
+    gap: 20px;                /* Añade un espacio de 20px entre cada enlace automáticamente. */
+    
+    box-shadow: 0 5px 20px rgba(0,0,0,0.8); /* Añade una sombra negra difuminada debajo para dar profundidad 3D. */
+}
+
+/* Selector descendente (nav a): Selecciona los enlaces (a) DENTRO del menú (nav). */
+nav a {
+    color: #fff;              /* Pone el texto en blanco puro. */
+    text-decoration: none;    /* Quita el subrayado azul estándar de los enlaces. */
+    font-weight: bold;        /* Pone la letra en negrita (bold). */
+    
+    text-transform: uppercase; /* Convierte el texto a MAYÚSCULAS automáticamente. */
+    /* ¿Por qué?: Estética. Los menús suelen ir en mayúsculas para destacar. */
+    
+    font-size: 0.9rem;        /* Tamaño de fuente relativo (un poco más pequeño que el estándar 1rem). */
+    
+    transition: 0.3s;         /* Define que los cambios de estado duren 0.3 segundos. */
+    /* ¿Por qué?: Para que el cambio de color al pasar el ratón sea suave y no brusco. */
+    
+    padding: 5px 10px;        /* Añade relleno alrededor del texto para hacer el área de clic más grande. */
+}
+
+/* Pseudo-clases de estado para enlaces. */
+nav a:link { color: #fff; text-decoration: none; } /* Estado normal (no visitado). */
+nav a:visited { color: #fff; } /* Estado visitado (evita que se ponga morado/azul feo). */
+
+/* nav a:hover (Ratón encima) y nav a.active (Clase para la página actual). */
+nav a:hover, nav a.active {
+    color: var(--primary-red); /* Cambia el color del texto a rojo. */
+    text-shadow: var(--neon-glow); /* Aplica el resplandor de neón definido en variables. */
+    border-bottom: 1px solid var(--primary-red); /* Añade una línea roja debajo. */
+    
+    transform: scale(1.1);     /* Aumenta el tamaño del elemento un 10% (zoom). */
+    /* ¿Por qué?: Da feedback visual al usuario de que el enlace es interactivo. */
+}
+
+/* nav a:active (Momento exacto del clic). */
+nav a:active {
+    color: #ffeb3b; /* Cambia a amarillo momentáneamente al pulsar. */
+}
+
+/* ==========================================================================
+   4. SECCIÓN PORTADA (HERO) - LA CABECERA GRANDE
+   ========================================================================== */
+
+/* Clase (.hero): Contenedor principal de la cabecera. */
+.hero {
+    position: relative;        /* Establece un contexto de posicionamiento para sus hijos (relative). */
+    
+    display: flex;             /* Usa Flexbox para alinear el contenido. */
+    align-items: center;       /* Centra el contenido VERTICALMENTE. */
+    justify-content: center;   /* Centra el contenido HORIZONTALMENTE. */
+    
+    text-align: center;        /* Alinea el texto interno al centro. */
+    overflow: hidden;          /* Oculta cualquier contenido (como el video) que se salga de la caja. */
+    
+    height: 60vh;              /* Altura: 60% del alto de la ventana (Viewport Height). */
+    min-height: 400px;         /* Altura mínima de 400px para que no se aplaste en pantallas bajitas. */
+    
+    margin-top: 60px;          /* Margen superior de 60px. */
+    /* ¿Por qué?: Como el menú es 'fixed' y no ocupa espacio, necesitamos bajar el contenido para que no quede tapado. */
+    
+    border-bottom: none;       /* Sin borde inferior por defecto. */
+}
+
+/* Clase (.hero-content): La caja que envuelve el texto del título. */
+.hero-content {
+    position: relative;        /* Posición relativa. */
+    z-index: 1;                /* Z-index 1. */
+    /* ¿Por qué?: Para asegurar que el texto esté ENCIMA del video de fondo (que tiene z-index negativo). */
+    
+    padding: 20px;             /* Relleno para que el texto no toque los bordes en móviles. */
+}
+
+/* Clase (.stranger-title): El título gigante H1. */
+.stranger-title {
+    font-family: var(--font-heading); /* Usa la fuente 'Libre Baskerville'. */
+    
+    /* font-size: clamp(...); */
+    /* ¿Qué hace?: Tamaño de fuente fluido/responsivo. */
+    /* Significa: Mínimo 4rem, Ideal 10% del ancho (10vw), Máximo 8rem. */
+    /* ¿Por qué?: Para que el título sea gigante en monitores y se ajuste solo en móviles sin media queries. */
+    font-size: clamp(4rem, 10vw, 8rem);
+    
+    line-height: 1;            /* Altura de línea apretada (1) para que no ocupe mucho espacio vertical. */
+    margin: 0;                 /* Quita el margen por defecto del H1. */
+    color: #000;               /* Color de relleno de letra NEGRO. */
+    
+    /* -webkit-text-stroke: Borde de texto. */
+    /* ¿Por qué?: Crea el efecto del logo de Stranger Things (letra negra con borde rojo). */
+    -webkit-text-stroke: 2px var(--primary-red); 
+    
+    text-transform: uppercase; /* Todo mayúsculas. */
+    letter-spacing: -2px;      /* Junta las letras un poco (tracking negativo) para estilo compacto. */
+    
+    text-shadow: var(--neon-glow); /* Sombra de texto roja brillante (Neón). */
+    
+    /* animation: Activa una animación. */
+    /* Nombre: flicker (definida abajo). Duración: 3s. Repetición: infinita. Dirección: alterna (ida y vuelta). */
+    /* ¿Por qué?: Para simular que las luces de neón parpadean o fallan. */
+    animation: flicker 3s infinite alternate;
+}
+
+/* Clase (.subtitle): El texto pequeño debajo del título. */
+.subtitulo {
+    font-size: 1.5rem;         /* Tamaño de fuente 1.5 veces el estándar. */
+    color: #fff;               /* Color blanco. */
+    margin-top: 20px;          /* Separación superior respecto al título. */
+    letter-spacing: 3px;       /* Separa mucho las letras para dar estilo cinematográfico. */
+    text-transform: uppercase; /* Mayúsculas. */
+    text-shadow: 2px 2px 4px #000; /* Sombra negra dura para que se lea bien sobre el video. */
+}
+
+/* Clase (.indicador-bajada): La flecha que dice "baja más". */
+.indicador-bajada {
+    margin-top: 50px;          /* Separación superior grande. */
+    color: #fff;               /* Blanco. */
+    font-weight: bold;         /* Negrita. */
+    
+    /* animation: bounce. */
+    /* Hace que la flecha rebote verticalmente para llamar la atención. */
+    animation: bounce 2s infinite;
+    cursor: default;           /* El cursor no cambia a manita, se queda en flecha normal. */
+}
+
+/* Clase (.oculto): Utilidad de accesibilidad. */
+.oculto {
+    /* Técnica estándar para esconder texto visualmente pero que Google/Lectores de pantalla lo lean. */
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; 
+    overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+/* ==========================================================================
+   5. VIDEO DE FONDO (INDEX)
+   ========================================================================== */
+
+/* Selector (video.video-bg): El video de fondo en la portada. */
+video.video-bg {
+    position: fixed;          /* FIXED: Se queda pegado a la pantalla. */
+    /* ¿Por qué?: Para crear el efecto PARALLAX. El contenido se mueve, el fondo no. */
+    
+    top: 0; left: 0;          /* Posición 0,0 (Esquina superior izquierda). */
+    width: 100%; height: 100%;/* Ocupa el 100% del ancho y alto de la ventana. */
+    
+    /* object-fit: cover; */
+    /* ¿Qué hace?: Escala el video para llenar el contenedor recortando lo que sobre. */
+    /* ¿Por qué?: Evita que el video se deforme (se estire o aplaste) en pantallas raras. */
+    object-fit: cover;
+    
+    z-index: -10;             /* Z-index negativo. */
+    /* ¿Por qué?: Lo manda al fondo absoluto, detrás de todo el contenido. */
+    
+    opacity: 0.6;             /* Transparencia del 60%. Oscurece el video para que el texto resalte. */
+}
+
+/* Selector avanzado (:has): "Si el body contiene el video de fondo..." */
+body:has(video.video-bg) .seccion-portada {
+    /* ...entonces cambia la altura del hero. */
+    height: 100vh;            /* Altura 100% de la ventana (Pantalla completa) solo en la portada. */
+    margin-top: 0;            /* Quita el margen superior porque aquí el diseño es diferente. */
+    border-bottom: 2px solid var(--primary-red); /* Añade borde rojo al final de la pantalla. */
+}
+
+/* ==========================================================================
+   6. LÍNEA DE TIEMPO (TIMELINE)
+   ========================================================================== */
+
+/* Contenedor principal de la línea de tiempo. */
+.linea-cronologica-contenedor {
+    padding: 50px 20px;       /* Relleno interno: 50px arriba/abajo, 20px lados. */
+    background-color: var(--dark-bg); /* Fondo negro. */
+    
+    /* Imagen de fondo repetida (patrón de estrellas). */
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    
+    position: relative;       /* Posición relativa para el z-index. */
+    z-index: 2;               /* Z-index 2. */
+    /* ¿Por qué?: Debe ser mayor que el video (-10) para taparlo al hacer scroll hacia abajo. */
+}
+
+/* La columna central de la línea de tiempo. */
+.linea-cronologica {
+    position: relative;       /* Contexto para posicionar la línea roja. */
+    max-width: 1200px;        /* Ancho máximo para no desparramarse en pantallas grandes. */
+    margin: 0 auto;           /* Centrado automático (auto a los lados). */
+}
+
+/* Pseudoelemento (::after): DIBUJA LA LÍNEA ROJA VERTICAL.. */
+.linea-cronologica::after {
+    content: '';              /* Obligatorio para que el pseudoelemento exista. */
+    position: absolute;       /* Posición absoluta respecto al contenedor padre (.linea-cronologica). */
+    width: 4px;               /* Ancho de la línea: 4 píxeles. */
+    background-color: var(--primary-red); /* Color rojo. */
+    top: 0; bottom: 0;        /* Se estira desde arriba (0) hasta abajo (0). */
+    left: 50%;                /* Se coloca en el centro horizontal (50%). */
+    margin-left: -2px;        /* Restamos la mitad del ancho (2px) para centrarla matemáticamente perfecta. */
+    box-shadow: 0 0 15px var(--primary-red); /* Sombra roja brillante (resplandor). */
+}
+
+/* Cada bloque de evento (izquierda o derecha). */
+.linea-cronologica-elem {
+    padding: 10px 40px;       /* Relleno interno. */
+    position: relative;       /* Relativo. */
+    width: 50%;               /* Ancho 50% (mitad de la pantalla). */
+}
+
+/* Clases auxiliares para posicionar a los lados. */
+.left { left: 0; }            /* Pega el elemento a la izquierda. */
+.right { left: 50%; }         /* Empuja el elemento un 50% a la derecha (mitad). */
+
+/* Pseudoelemento (::after): DIBUJA EL PUNTO REDONDO. */
+.linea-cronologica-elem::after {
+    content: '';
+    position: absolute;       /* Posición absoluta. */
+    width: 20px; height: 20px;/* Tamaño del punto: 20x20px. */
+    right: -10px;             /* Se coloca en el borde derecho (para los elementos de la izquierda). */
+    background-color: #000;   /* Fondo negro. */
+    border: 3px solid var(--primary-red); /* Borde rojo de 3px. */
+    top: 25px;                /* Baja 25px desde arriba. */
+    
+    border-radius: 50%;       /* Truco CSS: Radio 50% convierte un cuadrado en un CÍRCULO perfecto. */
+    
+    z-index: 1;               /* Z-index 1 para estar encima de la línea roja. */
+    transition: 0.3s;         /* Transición suave para el color. */
+}
+
+/* Corrección para los puntos de la columna derecha. */
+.right::after { left: -10px; } /* Mueve el punto a la izquierda (-10px) en vez de a la derecha. */
+
+/* Efecto Hover: Al pasar el ratón por la caja, el punto se ilumina. */
+.linea-cronologica-elem:hover::after {
+    background-color: var(--primary-red); /* El fondo negro pasa a ser rojo. */
+    box-shadow: 0 0 15px var(--primary-red); /* Añade resplandor. */
+}
+
+/* Estilo de la tarjeta de información (caja gris). */
+.caja-info {
+    padding: 20px 30px;       /* Relleno interno. */
+    background-color: var(--card-bg); /* Fondo gris oscuro. */
+    position: relative;
+    border-radius: 6px;       /* Bordes redondeados 6px. */
+    border: 1px solid #333;   /* Borde gris sutil. */
+    transition: transform 0.3s, box-shadow 0.3s; /* Animación suave. */
+}
+
+/* Efecto Hover en la tarjeta. */
+.caja-info:hover {
+    transform: translateY(-5px); /* La tarjeta sube 5px (flota) al pasar el ratón. */
+    border-color: var(--primary-red); /* El borde se pone rojo. */
+    box-shadow: 0 5px 20px rgba(231, 29, 54, 0.2); /* Sombra roja debajo. */
+}
+
+/* Etiqueta del año. */
+.año {
+    display: inline-block;    /* Se comporta como bloque pero solo ocupa el ancho del texto. */
+    background-color: var(--primary-red); /* Fondo rojo. */
+    color: #fff;              /* Texto blanco. */
+    padding: 5px 10px;        /* Relleno. */
+    font-weight: bold;        /* Negrita. */
+    border-radius: 4px;       /* Bordes redondeados. */
+    margin-bottom: 10px;      /* Separación abajo. */
+    font-size: 1.2rem;        /* Tamaño de letra. */
+}
+
+.caja-info h2 {
+    margin: 0 0 10px 0;       /* Margen solo abajo. */
+    font-family: var(--font-heading); /* Fuente Baskerville. */
+    text-transform: uppercase;/* Mayúsculas. */
+    color: #fff;              /* Blanco. */
+}
+
+/* ==========================================================================
+   7. PÁGINAS DE TEMPORADAS (VIDEO HEADER Y CONTENIDO)
+   ========================================================================== */
+
+/* Contenedor del video en páginas internas (Temporadas). */
+.caja-video-fondo {
+    position: absolute;       /* Absoluto para cubrir toda la sección .hero. */
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2;              /* Muy al fondo. */
+    overflow: hidden;         /* Recorta sobrantes. */
+}
+
+.caja-video-fondo video {
+    width: 100%; height: 100%;
+    object-fit: cover;        /* Escala el video para llenar sin deformar. */
+    opacity: 0.6;             /* Semitransparente. */
+}
+
+/* Capa de filtro oscuro sobre el video. */
+.capa-oscura-filtro {
+    position: absolute;       /* Encima del video. */
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Negro al 30% de opacidad. */
+    z-index: -1;              /* Encima del video (-2) pero debajo del texto (1). */
+}
+
+/* Contenedor principal del contenido de temporada. */
+.bloque-principal {
+    padding: 50px 20px;       /* Espaciado. */
+    max-width: 1400px;        /* Ancho máximo de lectura. */
+    margin: 0 auto;           /* Centrado. */
+}
+
+/* Caja de resumen/sinopsis. */
+.cuadro-resumen-historia {
+    max-width: 800px;         /* Más estrecho para leer mejor. */
+    margin: 0 auto 60px auto; /* Centrado horizontal. */
+    text-align: center;       /* Texto centrado. */
+    padding: 30px;            /* Relleno. */
+    border: 1px solid var(--primary-red); /* Borde rojo. */
+    background: rgba(0,0,0,0.8); /* Fondo negro semitransparente. */
+    box-shadow: var(--neon-glow); /* Resplandor neón. */
+}
+
+.cuadro-resumen-historia h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: #000;
+    -webkit-text-stroke: 1px var(--primary-red); /* Borde rojo en letras. */
+    margin-bottom: 20px;
+}
+
+.cuadro-resumen-historia p {
+    font-size: 1.1rem;
+    line-height: 1.6;         /* Interlineado: 1.6 veces el tamaño de letra (bueno para leer). */
+}
+
+/* Contenedor de extras (Tablas y Listas). */
+.seccion-detalles-tecnicos {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Galería de imágenes (Flexbox). */
+.fila-de-imagenes {
+    display: flex;            /* Flexbox para alinear fotos. */
+    justify-content: center;  /* Centrar fotos. */
+    gap: 30px;                /* Hueco de 30px entre ellas. */
+    flex-wrap: wrap;          /* IMPORTANTE: Si no caben, bajan de línea. */
+}
+
+/* Tarjeta individual de la galería. */
+.tarjeta-de-galeria {
+    flex: 1;                  /* Crece para ocupar espacio equitativamente. */
+    min-width: 300px;         /* Ancho mínimo de 300px (si hay menos espacio, baja de línea). */
+    background: #000;
+    border: 2px solid var(--primary-red);
+    transition: 0.3s;
+}
+
+.tarjeta-de-galeria:hover {
+    transform: translateY(-10px); /* Flota al pasar el ratón. */
+    box-shadow: var(--neon-glow); /* Brilla. */
+}
+
+/* La imagen dentro de la tarjeta. */
+.marco-de-imagen img {
+    width: 100%;              /* Ancho total de su contenedor. */
+    height: 200px;            /* Altura fija de 200px. */
+    object-fit: cover;        /* Recorta la imagen para llenar los 200px sin deformarse. */
+    border-bottom: 2px solid var(--primary-red);
+    
+    filter: grayscale(80%);   /* FILTER: Pone la foto en Blanco y Negro al 80%. */
+    transition: 0.3s;
+}
+
+/* Efecto hover en la imagen: Recupera el color. */
+.tarjeta-de-galeria:hover img {
+    filter: grayscale(0%);    /* Quita el filtro de blanco y negro (vuelve a color). */
+}
+
+.bloque-descripcion-foto {
+    padding: 20px;
+    text-align: center;
+}
+
+.bloque-descripcion-foto h3 {
+    font-family: var(--font-heading);
+    color: #000;
+    -webkit-text-stroke: 1px var(--primary-red);
+    font-size: 1.5rem;
+    margin: 0 0 10px 0;
+}
+
+/* Estilo de Botón estándar. */
+.boton1 {
+    display: inline-block;    /* Para poder ponerle padding y margen. */
+    margin-top: 15px;
+    padding: 8px 15px;
+    border: 1px solid var(--primary-red);
+    color: var(--primary-red);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: 0.3s;
+    font-weight: bold;
+    background: rgba(0,0,0,0.5); /* Fondo semitransparente. */
+}
+
+.boton1:hover {
+    background-color: var(--primary-red); /* Fondo rojo al pasar ratón. */
+    color: #fff;              /* Texto blanco. */
+    box-shadow: var(--neon-glow); /* Resplandor. */
+}
+
+/* ==========================================================================
+   8. PÁGINA DE PERSONAJES (FONDO Y GRID)
+   ========================================================================== */
+
+/* Fondo específico para personajes. */
+.fondo-fijo-estrellas {
+    position: fixed;          /* Fijo al fondo. */
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -10;
+    background-color: #050505;
+    
+    /* Fondo Múltiple: Textura + Degradado Radial. */
+    background-image: 
+        url('https://www.transparenttextures.com/patterns/stardust.png'), /* Capa 1 */
+        radial-gradient(circle at center, rgba(180, 0, 0, 0.3) 0%, #000 85%); /* Capa 2 (Luz roja central). */
+        
+    background-repeat: repeat, no-repeat;
+    background-size: auto, cover;
+}
+
+/* Rejilla de personajes. */
+.rejilla-de-personajes {
+    display: flex;            /* Flexbox. */
+    flex-wrap: wrap;          /* Permite múltiples filas de personajes. */
+    justify-content: center;  /* Centrado. */
+    gap: 30px;                /* Hueco. */
+    padding: 50px 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ficha individual de personaje. */
+.ficha-del-personaje {
+    background-color: #000;
+    border: 1px solid var(--st-red);
+    border-radius: 4px;
+    width: 250px;             /* Ancho base. */
+    flex-grow: 1;             /* Crece para rellenar líneas. */
+    max-width: 300px;         /* Límite de ancho para que no se vean gigantes. */
+    box-shadow: 0 0 15px rgba(237, 29, 36, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;         /* Oculta la imagen si hacemos zoom y se sale. */
+}
+
+.ficha-del-personaje:hover {
+    transform: translateY(-10px) scale(1.02); /* Sube y crece un 2%. */
+    box-shadow: 0 0 25px var(--st-red);       /* Mucho brillo. */
+    z-index: 10;                              /* Se pone por encima de las otras. */
+}
+
+.imagen-del-personaje {
+    width: 100%;
+    height: 350px;            /* Altura fija para todas las fotos. */
+    object-fit: cover;        /* Recorte inteligente. */
+    object-position: top center; /* Enfoca la parte de arriba (las caras). */
+    border-bottom: 2px solid var(--st-red);
+    
+    filter: grayscale(60%) contrast(1.1); /* Filtro estilo "foto vieja". */
+    transition: 0.4s;
+}
+
+.ficha-del-personaje:hover .imagen-del-personaje {
+    filter: grayscale(0%) contrast(1); /* Al pasar el ratón, foto normal a color. */
+}
+
+.caja-datos-personaje {
+    padding: 15px;
+    text-align: center;
+}
+
+.nombre-del-personaje {
+    font-family: var(--font-heading);
+    color: #fff;
+    font-size: 1.4rem;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.biografia-personaje {
+    font-size: 0.85rem;       /* Texto pequeño. */
+    color: #ccc;              /* Gris claro. */
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   9. PÁGINA DE VILLANOS (ESTILO ESPECIAL)
+   ========================================================================== */
+
+/* Regla específica: Hacemos el título MÁS GRANDE solo en esta página. */
+.seccion-portada .seccion-portada-contenido .titulo-estilo-st {
+    font-size: clamp(5rem, 15vw, 10rem) !important; /* !important fuerza el cambio sobre la regla original. */
+    text-shadow: 0 0 30px var(--primary-red);
+}
+
+.fondo-fijo-villanos {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -10;
+    background-color: #000;
+    
+    /* MEZCLA DE CAPAS (Avanzado): Combina imagen y degradado. */
+    background-image: 
+        radial-gradient(circle at center, rgba(220, 20, 60, 0.7) 0%, #000 85%),
+        url('videos-imagenes/grietas1.png');
+        
+    background-blend-mode: hard-light; /* Fusiona los colores como en Photoshop ("Luz Fuerte"). */
+    
+    background-size: cover, 600px;
+    background-repeat: no-repeat, repeat;
+}
+
+.contenedor-de-villanos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;   /* Elementos apilados verticalmente (Columna). */
+    gap: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Tarjeta Villano (Horizontal). */
+.tarjeta-del-villano {
+    display: flex;            /* Flexbox Horizontal (Foto Izq | Texto Der). */
+    background-color: #0a0a0a;
+    
+    /* Patrón de rejilla hecho solo con CSS (Gradients lineales cruzados). */
+    background-image: 
+        linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%, #151515),
+        linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%, #151515);
+    background-position: 0 0, 10px 10px;
+    background-size: 20px 20px;
+    
+    border: 1px solid #333;
+    border-left: 6px solid var(--primary-red); /* Borde rojo grueso a la izquierda. */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+    overflow: hidden;
+    transition: 0.4s ease;
+    height: 480px;            /* Altura fija para que todas sean iguales. */
+}
+
+.tarjeta-del-villano:hover {
+    transform: scale(1.02) translateX(10px); /* Crece y se desplaza a la derecha. */
+    box-shadow: 0 0 40px rgba(231, 29, 54, 0.4); /* Resplandor fuerte. */
+    border-color: var(--primary-red);
+}
+
+.bloque-foto-villano {
+    width: 45%;               /* La foto ocupa el 45% del ancho de la tarjeta. */
+    position: relative;
+    overflow: hidden;
+    border-right: 4px solid #000;
+}
+
+.bloque-foto-villano img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: 0.6s;
+    filter: grayscale(100%) contrast(1.3) brightness(0.7); /* Foto muy oscura y contrastada. */
+}
+
+.tarjeta-del-villano:hover .bloque-foto-villano img {
+    filter: grayscale(0%) contrast(1.1) brightness(1); /* Recupera color al hover. */
+    transform: scale(1.1);    /* Zoom suave. */
+}
+
+.bloque-info-villano {
+    width: 55%;               /* El texto ocupa el 55% restante. */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;   /* Texto apilado verticalmente. */
+    justify-content: center;  /* Centrado vertical. */
+    overflow-y: auto;         /* Si hay mucho texto, aparece barra de scroll DENTRO de la caja. */
+    height: 100%;
+    
+    /* Estilización de la barra de scroll (Firefox). */
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-red) #111;
+}
+
+/* Estilización de barra de scroll (Chrome/Edge/Safari - Webkit). */
+.bloque-info-villano::-webkit-scrollbar {
+    width: 8px;               /* Ancho de la barra. */
+}
+.bloque-info-villano::-webkit-scrollbar-track {
+    background: #111;         /* Color del carril. */
+}
+.bloque-info-villano::-webkit-scrollbar-thumb {
+    background-color: var(--primary-red); /* Color de la barra móvil. */
+    border-radius: 10px;
+}
+
+.nombre-del-villano {
+    font-family: var(--font-heading);
+    color: #fff;
+    font-size: 2.5rem;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0px #000; /* Sombra sólida (efecto bloque). */
+    letter-spacing: 2px;
+}
+
+.villanos-temporada {
+    font-family: 'Courier New', monospace;
+    color: var(--primary-red);
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border: 1px solid var(--primary-red);
+    padding: 5px 10px;
+    width: fit-content;       /* La caja se ajusta al ancho del texto. */
+    background: rgba(231, 29, 54, 0.1);
+}
+
+.descripcion-del-villano {
+    color: #cecece;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   10. TABLAS Y LISTAS (REQUISITOS TÉCNICOS ESPECÍFICOS)
+   ========================================================================== */
+
+/* Estilos para la tabla (<table>). */
+.tabla-datos-serie {
+    width: 100%;
+    border-collapse: collapse; /* Une los bordes dobles en uno solo. */
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    color: #ccc;
+    border: 2px solid #333;
+}
+
+/* Encabezados de tabla (<th>). */
+.tabla-datos-serie th {
+    background-color: var(--st-red); /* Fondo rojo. */
+    color: #fff;
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    border: 1px solid #d3161c;
+}
+
+/* Celdas de datos (<td>). */
+.tabla-datos-serie td {
+    padding: 12px 15px;
+    border: 1px solid #333;
+}
+
+/* Pseudo-clase :nth-child(even/odd) para Zebra Striping. */
+/* Pinta las filas pares de un color y las impares de otro para facilitar la lectura. */
+.tabla-datos-serie tr:nth-child(even) {
+    background-color: #111;
+}
+.tabla-datos-serie tr:nth-child(odd) {
+    background-color: #0a0a0a;
+}
+
+/* Efecto hover en filas de tabla. */
+.tabla-datos-serie tr:hover {
+    background-color: #222;   /* Ilumina la fila donde está el ratón. */
+}
+
+/* Estilos para listas (<ul>). */
+.lista-de-capitulos {
+    list-style-type: square;  /* Cambia puntos redondos por cuadrados. */
+    list-style-position: inside; /* Mete los puntos dentro de la caja de texto. */
+    margin: 20px 0;
+    padding: 20px;
+    border-left: 4px solid var(--st-red); /* Borde decorativo izquierdo. */
+    background-color: rgba(255, 255, 255, 0.05); /* Fondo muy sutil. */
+}
+
+.lista-de-capitulos li {
+    color: #ddd;
+    font-size: 1.1rem;
+    padding: 8px 0;
+    border-bottom: 1px solid #333; /* Línea separadora entre items. */
+}
+
+.lista-de-capitulos li:last-child {
+    border-bottom: none;      /* Quita la línea del último elemento (pseudo-clase :last-child). */
+}
+
+.lista-de-capitulos li:hover {
+    color: var(--st-red);     /* Se pone rojo al pasar ratón. */
+    transform: translateX(10px); /* Se mueve 10px a la derecha. */
+    transition: 0.3s;
+    cursor: default;
+}
+
+/* ==========================================================================
+   11. FORMULARIO DE CONTACTO
+   ========================================================================== */
+
+.caja-seccion-contacto {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(237, 29, 36, 0.2);
+}
+
+.grupo-entrada {
+    margin-bottom: 20px;
+}
+
+.grupo-entrada label, .label-text {
+    display: block;           /* Hace que la etiqueta ocupe toda su propia línea (salto de línea). */
+    color: var(--st-red);
+    font-family: var(--font-heading);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+/* Selectores de atributo para inputs. */
+.formulario-st input[type="text"],
+.formulario-st input[type="email"],
+.formulario-st textarea {
+    width: 100%;              /* Ocupa todo el ancho disponible. */
+    padding: 12px;
+    background-color: #111;
+    border: 2px solid #444;   /* Borde gris por defecto. */
+    color: #fff;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    transition: 0.3s;
+}
+
+/* Pseudo-clase :focus. */
+/* Se activa cuando el usuario hace clic dentro del campo para escribir. */
+.formulario-st input:focus,
+.formulario-st textarea:focus {
+    outline: none;            /* Quita el borde azul por defecto del navegador. */
+    border-color: var(--st-red); /* Cambia el borde a rojo. */
+    background-color: #000;   /* Oscurece el fondo. */
+    box-shadow: 0 0 10px rgba(237, 29, 36, 0.5); /* Añade resplandor rojo. */
+}
+
+.grupo-radio label, .grupo-casilla label {
+    color: #ccc;
+    margin-right: 15px;
+    font-family: var(--font-body);
+    cursor: pointer;          /* Cambia el cursor a manita para indicar que es clicable. */
+}
+
+/* ==========================================================================
+   12. PÁGINA DE GRACIAS (TRANSMISIÓN RECIBIDA)
+   ========================================================================== */
+
+.pantalla-gracias {
+    height: 80vh; 
+    display: flex;            /* Flexbox para centrar todo el bloque en la pantalla. */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.cuadro-mensaje-gracias {
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 2px solid var(--st-red);
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 600px;
+    
+    /* Sombra compleja para crear efecto "Caja de Luz" brillante. */
+    box-shadow: 0 0 50px rgba(237, 29, 36, 0.3), inset 0 0 20px rgba(237, 29, 36, 0.1);
+    
+    border-radius: 4px;
+    animation: fadeInUp 1s ease-out; /* Animación de entrada. */
+}
+
+.titulo-transmision {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--st-red);
+    margin: 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--st-red);
+}
+
+.transimision-subtitulo {
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.texto-transmision {
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   13. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+
+footer {
+    text-align: center;       /* Centra el texto. */
+    padding: 40px;            /* Espacio alrededor. */
+    color: #666;              /* Gris oscuro (discreto). */
+    background-color: #000;   /* Fondo negro sólido. */
+    border-top: 1px solid #222; /* Línea separadora arriba. */
+    margin-top: 0;
+    position: relative; 
+    z-index: 2;               /* Z-index 2 para tapar cualquier video de fondo al hacer scroll. */
+}
+
+/* ==========================================================================
+   14. ANIMACIONES (KEYFRAMES)
+   ========================================================================== */
+
+/* @keyframes: Define los pasos de una animación. */
+
+/* Animación 'flicker': Simula el parpadeo de una luz de neón. */
+@keyframes flicker {
+    /* En el 0%, 18%, etc. la luz está ENCENDIDA (Opacidad 1, Sombra activa). */
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: var(--neon-glow); }
+    /* En el 20%, 24%, etc. la luz está APAGADA/TENUE (Opacidad 0.5, sin sombra). */
+    20%, 24%, 55% { opacity: 0.5; text-shadow: none; }
+}
+
+/* Animación 'bounce': Hace que la flecha rebote arriba y abajo. */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); } /* Posición original. */
+    40% { transform: translateY(-10px); } /* Sube 10 píxeles. */
+    60% { transform: translateY(-5px); }  /* Sube 5 píxeles (rebote pequeño). */
+}
+
+/* Animación 'fadeInUp': Hace que el elemento aparezca desde abajo desvaneciéndose. */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;           /* Empieza invisible. */
+        transform: translateY(30px); /* Empieza 30px más abajo de su sitio. */
+    }
+    to {
+        opacity: 1;           /* Termina visible. */
+        transform: translateY(0);    /* Termina en su posición original. */
+    }
+}
